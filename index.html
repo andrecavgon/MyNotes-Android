@@ -370,8 +370,9 @@ form[id$=-f]{background:var(--bg)!important}
 .cm .it+.it,#topm button+button{border-top:0!important}
 #dash,#dash *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 #dash img,#dash svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-html body .pane .wrap{padding-top:calc(env(safe-area-inset-top) + 34px)!important}
-html body #dash{padding-top:calc(env(safe-area-inset-top) + 60px)!important}
+html body .pane .wrap{padding-top:calc(env(safe-area-inset-top) + 54px)!important}
+html body #dash{padding-top:calc(env(safe-area-inset-top) + 80px)!important}
+#appm{display:none!important}html body .pane .logo{cursor:default!important}
 </style>
 </head>
 <body>
@@ -1428,5 +1429,6 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
    const now=performance.now(),v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);if(now-last>200||acc*v<0)acc=0;last=now;
    if(now-done<220)return;acc+=v;if(Math.abs(acc)<40)return;step(acc>0?1:-1);acc=0;done=now},{passive:true})}
 </script>
+<script>/* the app opens on the MyNotes app menu */if(window.DASHOPEN)DASHOPEN();else addEventListener('load',()=>window.DASHOPEN&&DASHOPEN())</script>
 </body>
 </html>
