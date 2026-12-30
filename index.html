@@ -187,6 +187,8 @@ html,body{height:100%;overflow:hidden}
 .pane+.pane{border-left:1px solid var(--line)}
 @media(max-width:700px){html,body{height:auto;overflow:auto}.duo{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.pane{height:auto;min-height:50vh;min-height:50dvh;overflow:visible}.wrap{height:auto}.toast{position:fixed}.pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 .duo{grid-template-columns:1fr}
+html:not(.th-hide) .subs-pick button{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.subs-pick button.tdrag{position:relative;z-index:5;transition:none!important;box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
 #appm [data-q=lm],#appm [data-q=lm]+.sep{display:none!important}
 #dash .dtt{display:flex;align-items:center;justify-content:space-between}
 #dash .ded{width:36px;height:36px;margin:-9px -6px -9px 0;display:grid;place-items:center;background:none;border:0;color:var(--dim);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -899,7 +901,7 @@ const PLAY='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" 
 const PAUSE='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let S,lastDel=null,newId=0,editing=0,tt,dur=50,cur='general';
 
-function load(){try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.tasks)&&!r.sample)S=r;else{seed();if(r&&r.sample){S.cats=r.cats||[];Object.assign(S.subj,r.subj||{})}}}catch(e){seed()}
+function load(){try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.tasks)&&!r.sample)S=r;else{seed();if(r&&r.sample){S.cats=r.cats||[];Object.assign(S.subj,r.subj||{});if(r.tord)S.tord=r.tord}}}catch(e){seed()}
   S.subj=S.subj||{};S.cats=S.cats||[];S.hide=S.hide||[];S.start=S.start||'09:00';S.brk=0;S.run=null}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function seed(){
@@ -959,6 +961,7 @@ function render(){
 }
 function chips(){
   let ks=[...new Set([...SUBJ.map(x=>x[0]),...S.cats.map(c=>c.k),...S.tasks.map(t=>t.sj)])].filter(k=>!S.hide.includes(k)||S.tasks.some(t=>t.sj===k));
+  if(S.tord&&S.tord.length){const ix=k=>{const i=S.tord.indexOf(k);return i<0?1e4:i};ks.sort((a,b)=>ix(a)-ix(b))}
   const none=!ks.length||(ks.length===1&&ks[0]==='general');if(!ks.length)ks=['general'];$('sp').parentElement.style.display=none?'none':'';
   if(!ks.includes(cur))cur=ks[0];
   $('sp').innerHTML=ks.map(k=>`<button type="button" role="radio" data-s="${esc(k)}" style="--c:${col(k)}" aria-checked="${k===cur}">${esc(nm(k))}</button>`).join('');
@@ -1056,6 +1059,23 @@ document.addEventListener('click',e=>{if(dEnd.just&&Date.now()-dEnd.just<50){e.s
 
 function setSj(v){cur=v;S.cur=v;save();render();const bd=$('list').closest('.board');if(bd)bd.scrollTop=0}
 $('sp').addEventListener('selectstart',e=>e.preventDefault());
+{const SP=$('sp');let dr=null,mv=false;
+ const on=()=>!document.documentElement.classList.contains('th-hide');
+ const flip=fn=>{const ws=[...SP.children].filter(w=>w!==dr.el),b=new Map(ws.map(w=>[w,w.getBoundingClientRect()]));fn();for(const w of ws){const a=w.getBoundingClientRect(),o=b.get(w),dx=o.left-a.left,dy=o.top-a.top;if(!dx&&!dy)continue;w._t=performance.now()+260;w.style.transition='none';w.style.transform='translate('+dx+'px,'+dy+'px)';w.getBoundingClientRect();w.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';w.style.transform=''}};
+ const place=(x,y)=>{const el=dr.el;el.style.transform='';const r=el.getBoundingClientRect();el.style.transform='translate('+(x-dr.gx-r.left)+'px,'+(y-dr.gy-r.top)+'px) scale(1.06)'};
+ SP.addEventListener('pointerdown',e=>{if(!on()||e.button>0)return;const el=e.target.closest('button[data-s]');if(!el)return;const r=el.getBoundingClientRect();dr={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,gx:e.clientX-r.left,gy:e.clientY-r.top,on:false}});
+ addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;
+   if(!dr.on){if(Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<8)return;dr.on=true;mv=true;dr.el.classList.add('tdrag');document.body.classList.add('dragging');try{closeCM()}catch(_){}}
+   e.preventDefault();const now=performance.now();
+   const t=[...SP.children].find(w=>{if(w===dr.el||(w._t||0)>now)return false;const r=w.getBoundingClientRect(),mx=r.width*.2;return e.clientX>r.left+mx&&e.clientX<r.right-mx&&e.clientY>r.top&&e.clientY<r.bottom});
+   if(t){const L=[...SP.children],a=L.indexOf(dr.el),b=L.indexOf(t);flip(()=>SP.insertBefore(dr.el,a<b?t.nextSibling:t))}
+   place(e.clientX,e.clientY)},{passive:false});
+ const end=e=>{if(!dr||e.pointerId!==dr.id)return;const el=dr.el,was=dr.on;dr=null;if(!was)return;
+   const r0=el.getBoundingClientRect();el.style.transform='';el.classList.remove('tdrag');const r1=el.getBoundingClientRect();el.style.transition='none';el.style.transform='translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px)';el.getBoundingClientRect();el.style.transition='transform .2s ease-out';el.style.transform='';
+   document.body.classList.remove('dragging');S.tord=[...SP.children].map(b=>b.dataset.s);save();setTimeout(()=>{mv=false},0)};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ SP.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
+ SP.addEventListener('contextmenu',e=>{if(dr&&dr.on){e.preventDefault();e.stopImmediatePropagation()}},true)}
 {const lm=$('lm'),H=document.documentElement;
  const sync=()=>{const l=H.classList.contains('light'),t=l?'Dark mode':'Light mode';lm.title=t;lm.setAttribute('aria-label',t);lm.setAttribute('aria-pressed',l)};sync();
  lm.addEventListener('click',()=>{const l=!H.classList.contains('light');H.classList.toggle('light',l);try{localStorage.setItem('guide.theme',l?'light':'dark')}catch(e){}document.querySelectorAll('.lm').forEach(b=>{const t=l?'Dark mode':'Light mode';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',l)});lm.blur()})}
@@ -1253,7 +1273,7 @@ document.addEventListener('dblclick',e=>{
  const cur=()=>document.querySelector('.pane:not([hidden])');
  const busy=()=>!!document.querySelector('#dash:not([hidden])')||document.body.classList.contains('dragging')||document.querySelector('[contenteditable=true]')||[...document.querySelectorAll('.cm,.tp')].some(m=>!m.hidden);
  document.addEventListener('touchstart',e=>{lock=null;pane=null;if(e.touches.length!==1||busy())return;
-   if(e.target.closest('input,textarea,select,[contenteditable=true],.cm,.tp'))return;
+   if(e.target.closest('input,textarea,select,[contenteditable=true],.cm,.tp'))return;if(e.target.closest('.subs-pick')&&!document.documentElement.classList.contains('th-hide'))return;
    const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();dx=0;pane=cur()},{passive:true});
  document.addEventListener('touchmove',e=>{if(!pane||e.touches.length!==1)return;const t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
    if(!lock){if(Math.abs(mx)<10&&Math.abs(my)<10)return;
