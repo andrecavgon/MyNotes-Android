@@ -1,0 +1,10 @@
+{
+  "appId": "app.mynotes.android",
+  "appName": "MyNotes",
+  "webDir": "www",
+  "backgroundColor": "#1c1c1c",
+  "android": {
+    "backgroundColor": "#1c1c1c",
+    "allowMixedContent": false
+  }
+}
