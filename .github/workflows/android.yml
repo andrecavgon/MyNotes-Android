@@ -54,7 +54,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk MyNotes.apk \
-            --target "$GITHUB_SHA" \
-            --title "MyNotes Android (build ${{ github.run_number }})" \
-            --notes "Open this page on the phone, tap MyNotes.apk to download it, then open the file to install."
+          # GitHub sometimes answers 500 just after a delete: wait and try again
+          for i in 1 2 3 4 5; do
+            sleep $((i * 5))
+            gh release create apk MyNotes.apk \
+              --target "$GITHUB_SHA" \
+              --title "MyNotes Android (build ${{ github.run_number }})" \
+              --notes "Open this page on the phone, tap MyNotes.apk to download it, then open the file to install." && exit 0
+            gh release delete apk --yes --cleanup-tag || true
+          done
+          exit 1
