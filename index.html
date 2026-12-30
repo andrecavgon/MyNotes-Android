@@ -370,8 +370,11 @@ form[id$=-f]{background:var(--bg)!important}
 .cm .it+.it,#topm button+button{border-top:0!important}
 #dash,#dash *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 #dash img,#dash svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-html body .pane .wrap{padding-top:calc(env(safe-area-inset-top) + 54px)!important}
-html body #dash{padding-top:calc(env(safe-area-inset-top) + 80px)!important}
+html body .pane .wrap{padding-top:calc(env(safe-area-inset-top) + 18px)!important}
+html body #dash{padding-top:calc(env(safe-area-inset-top) + 40px)!important}
+/* native app: header just below the camera (--cut is the camera cutout height, sent by the app) */
+html.native body .pane .wrap{padding-top:calc(var(--cut,0px) + 6px)!important}
+html.native body #dash{padding-top:calc(var(--cut,0px) + 22px)!important}
 #appm{display:none!important}html body .pane .logo{cursor:default!important}
 </style>
 </head>
