@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><script>document.documentElement.classList.add('th-hide')</script>
-<script>try{if(localStorage.getItem('guide.theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<script>try{localStorage.removeItem('guide.theme')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyNotes</title>
@@ -187,21 +187,25 @@ html,body{height:100%;overflow:hidden}
 .pane+.pane{border-left:1px solid var(--line)}
 @media(max-width:700px){html,body{height:auto;overflow:auto}.duo{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.pane{height:auto;min-height:50vh;min-height:50dvh;overflow:visible}.wrap{height:auto}.toast{position:fixed}.pane+.pane{border-left:0;border-top:1px solid var(--line)}}
 .duo{grid-template-columns:1fr}
+#appm [data-q=lm],#appm [data-q=lm]+.sep{display:none!important}
 #dash .dtt{display:flex;align-items:center;justify-content:space-between}
 #dash .ded{width:36px;height:36px;margin:-9px -6px -9px 0;display:grid;place-items:center;background:none;border:0;color:var(--dim);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #dash .ded svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #dash.edit .ded{color:var(--ink)}
 #dash .dw{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
 #dash .dw>.dc{width:100%}
-#dash .dsw{display:none;align-self:center;width:30px;height:17px;padding:0;border:0;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);position:relative;cursor:pointer;transition:background .18s;-webkit-tap-highlight-color:transparent}
+#dash .dsw{display:none;align-self:center;width:30px;height:17px;padding:0;border:0;border-radius:9px;background:#e23a3a;position:relative;cursor:pointer;transition:background .18s;-webkit-tap-highlight-color:transparent}
 #dash .dsw i{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .18s}
-#dash .dsw[aria-checked=true]{background:var(--c)}
+#dash .dsw[aria-checked=true]{background:#22c55e}
 #dash .dsw[aria-checked=true] i{transform:translateX(13px)}
 #dash.edit .dsw{display:block}
 #dash.edit .dw{touch-action:none;user-select:none;-webkit-user-select:none}
 #dash.edit .dw .dc{cursor:grab}
 #dash.edit .dw.off .dc{opacity:.35}
 #dash .dw.drag{z-index:5;transition:none!important}
+#dash .dw.drag .dsw{opacity:0}
+#dash.edit .dw,#dash.edit .dw *{-webkit-touch-callout:none;-webkit-user-drag:none}
+#dash.edit .dw .dc:active{transform:none}
 #dash .dw.drag .dc{animation:none;cursor:grabbing;box-shadow:0 14px 30px -10px rgba(0,0,0,.7),0 0 0 1px var(--c)!important}
 @keyframes jig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 @media (prefers-reduced-motion:reduce){#dash.edit .dw .dc{animation:none}}
