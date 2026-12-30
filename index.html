@@ -1393,7 +1393,7 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  const fill=()=>{const cur=(document.querySelector('.pane:not([hidden])')||{id:'s'}).id[0];
    G.innerHTML=P.ord.map(k=>{const a=APPS.find(x=>x[0]===k),n=a[1],key=a[2],off=P.off.includes(k);if(off&&!ed)return'';const pn=document.getElementById(k+'-pane');if(!pn)return'';const c=pn.style.getPropertyValue('--wc').trim()||'#888';const lg=pn.querySelector('.logo').outerHTML.replace('class="logo"','').replace(/style="[^"]*"/,'');const m=cnt(key);
      const cc=c.startsWith('var(')?getComputedStyle(pn).getPropertyValue('--wc').trim():c;
-     return '<div class="dw'+(off?' off':'')+'" data-k="'+k+'" style="--c:'+cc+'"><button type="button" class="dc" data-k="'+k+'" style="--c:'+cc+'" aria-current="'+(k===cur)+'"><i class="dot"></i>'+lg+'<span class="dn">'+n+'</span><span class="dk"><i>'+m+'</i></span></button><button type="button" class="dsw" role="switch" aria-checked="'+(!off)+'" aria-label="Show '+n+'"><i></i></button></div>'}).join('')};
+     return '<div class="dw'+(off?' off':'')+'" data-k="'+k+'" style="--c:'+cc+'"><button type="button" class="dc" data-k="'+k+'" style="--c:'+cc+'" aria-current="'+(k===cur&&!window.NOSEL)+'"><i class="dot"></i>'+lg+'<span class="dn">'+n+'</span><span class="dk"><i>'+m+'</i></span></button><button type="button" class="dsw" role="switch" aria-checked="'+(!off)+'" aria-label="Show '+n+'"><i></i></button></div>'}).join('')};
  const setEd=v=>{ed=v;D.classList.toggle('edit',v);E.innerHTML=v?OK:PEN;E.setAttribute('aria-label',v?'Done':'Edit apps');E.title=v?'Done':'Edit apps';fill()};
  const open=()=>{ed=false;D.classList.remove('edit');E.innerHTML=PEN;fill();D.hidden=false};
  const close=()=>{D.hidden=true;if(ed)setEd(false)};
@@ -1432,6 +1432,6 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
    const now=performance.now(),v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);if(now-last>200||acc*v<0)acc=0;last=now;
    if(now-done<220)return;acc+=v;if(Math.abs(acc)<40)return;step(acc>0?1:-1);acc=0;done=now},{passive:true})}
 </script>
-<script>/* the app opens on the MyNotes app menu */if(window.DASHOPEN)DASHOPEN();else addEventListener('load',()=>window.DASHOPEN&&DASHOPEN())</script>
+<script>/* the app opens on the MyNotes app menu, with no app selected until one is chosen */window.NOSEL=true;if(window.DASHOPEN)DASHOPEN();else addEventListener('load',()=>window.DASHOPEN&&DASHOPEN());{const d=document.getElementById('dash');if(d)new MutationObserver(()=>{if(d.hidden)window.NOSEL=false}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
 </body>
 </html>
