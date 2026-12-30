@@ -8,13 +8,13 @@
 <meta name="claude:search" content="MyNotes: 16 task-list apps (Study, Projects, Work, Personal, Goals, Buy, Travel, Holidays, Financial, Invest, Health, Family, Pets, Sports, Hobbies, Culture) with topics; tap the app name to open the app chooser, swipe to switch apps.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#262626">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Michroma&family=Sora:wght@300;400&family=Inter:wght@300;400;500;600&family=Unbounded:wght@300;500&display=swap" rel="stylesheet">
 <style>
 
-:root{color-scheme:dark;--bg:#0b0b0d;--win:#131316;--bar:#1b1b20;--line:#26262d;--ink:#ecebe8;--dim:#7c7c86;--acc:#14a0ad;--pet:#14a0ad;--acc2:#0a5f68;--ok:#3ddc84}
+:root{color-scheme:dark;--bg:#262626;--win:#131316;--bar:#1b1b20;--line:#26262d;--ink:#ecebe8;--dim:#7c7c86;--acc:#14a0ad;--pet:#14a0ad;--acc2:#0a5f68;--ok:#3ddc84}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;background:var(--bg)}
@@ -350,7 +350,20 @@ html,body{height:100%;overflow:hidden}
 .tasks .board::-webkit-scrollbar{width:1px}.tasks .board::-webkit-scrollbar-track{background:transparent}
 .tasks .board::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--sc,var(--dim)) 45%,transparent);border-radius:4px}
 html,body,*,.tasks .body>.board,.tasks .body>.board.scr{scrollbar-width:none!important}*::-webkit-scrollbar,.tasks .board::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#dash{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-y:auto;overscroll-behavior:contain}#dash>*{flex:none}
+#dash .dg .dc{background-origin:border-box!important;background-repeat:no-repeat!important}
+#dash.edit .dw{will-change:transform}
+#dash.edit .dw.off .dc{opacity:1;--c:#4a4a52!important}#dash.edit .dw.off .dc>*{opacity:.35}#dash.edit .dw.off .dc .dot{opacity:0}
+#dash .dw.drag{z-index:5!important}#dash .dw.drag .dc{box-shadow:0 0 0 1px var(--c),0 8px 16px -6px rgba(0,0,0,.6)!important}
+.subs-pick button.tdrag{z-index:5!important}body.dragging .subs-pick button{background:var(--bg)!important}body.dragging .subs-pick button[aria-checked=true]{background:color-mix(in srgb,var(--c) 12%,var(--bg))!important}
 
+.pane .win.tasks,.pane .win.tasks .body,.pane .win.tasks .board{background:var(--bg)!important}
+#appm,#topm,.cm:is([id$=-tm],[id$=-cm]),.cm{background:var(--bg)!important;border:1px solid #4a4a52!important}
+.tp{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tp input,.tp .dp,.tp-c input{background:var(--bg)!important}
+#dash .dc,#dash .dg .dc{background:radial-gradient(160px 120px at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--bg)!important}
+#dash.edit .dw.off .dc{background:var(--bg)!important}
+.tasks .board ul .it.tmon.tmon.tmon,.tasks .board ul .it:has(.tx[contenteditable=true]){background:#3d3d42!important}.tasks .it.drag{background:#3d3d42!important}
 </style>
 </head>
 <body>
@@ -885,6 +898,12 @@ html,body,*,.tasks .body>.board,.tasks .body>.board.scr{scrollbar-width:none!imp
 <script>
 {
 const APP={last:'s-'};
+/* reorder helper: neighbours in the same row slide; items that change row appear in place underneath, so nothing crosses over anything */
+window.SLIDE=(ws,fn)=>{const R=w=>w.getBoundingClientRect(),b=new Map(ws.map(w=>[w,R(w)]));fn();
+  for(const w of ws){w.style.transition='none';w.style.transform=''}
+  const a=new Map(ws.map(w=>[w,R(w)])),mv=[];
+  for(const w of ws){const dx=Math.round(b.get(w).left-a.get(w).left),dy=b.get(w).top-a.get(w).top,row=Math.abs(dy)>4;w.style.zIndex=row?'0':'1';if(row||!dx)continue;w.style.transform='translate('+dx+'px,0)';w._t=performance.now()+240;mv.push(w)}
+  if(mv.length)R(mv[0]);for(const w of mv){w.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)';w.style.transform=''}};
 function app(P,K,U){
 const plu=n=>n+' '+U+(n===1?'':'s');
 const Cap=U[0].toUpperCase()+U.slice(1);
@@ -1061,7 +1080,7 @@ function setSj(v){cur=v;S.cur=v;save();render();const bd=$('list').closest('.boa
 $('sp').addEventListener('selectstart',e=>e.preventDefault());
 {const SP=$('sp');let dr=null,mv=false;
  const on=()=>!document.documentElement.classList.contains('th-hide');
- const flip=fn=>{const ws=[...SP.children].filter(w=>w!==dr.el),b=new Map(ws.map(w=>[w,w.getBoundingClientRect()]));fn();for(const w of ws){const a=w.getBoundingClientRect(),o=b.get(w),dx=o.left-a.left,dy=o.top-a.top;if(!dx&&!dy)continue;w._t=performance.now()+260;w.style.transition='none';w.style.transform='translate('+dx+'px,'+dy+'px)';w.getBoundingClientRect();w.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';w.style.transform=''}};
+ const flip=fn=>SLIDE([...SP.children].filter(w=>w!==dr.el),fn);
  const place=(x,y)=>{const el=dr.el;el.style.transform='';const r=el.getBoundingClientRect();el.style.transform='translate('+(x-dr.gx-r.left)+'px,'+(y-dr.gy-r.top)+'px) scale(1.06)'};
  SP.addEventListener('pointerdown',e=>{if(!on()||e.button>0)return;const el=e.target.closest('button[data-s]');if(!el)return;const r=el.getBoundingClientRect();dr={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,gx:e.clientX-r.left,gy:e.clientY-r.top,on:false}});
  addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;
@@ -1071,7 +1090,7 @@ $('sp').addEventListener('selectstart',e=>e.preventDefault());
    if(t){const L=[...SP.children],a=L.indexOf(dr.el),b=L.indexOf(t);flip(()=>SP.insertBefore(dr.el,a<b?t.nextSibling:t))}
    place(e.clientX,e.clientY)},{passive:false});
  const end=e=>{if(!dr||e.pointerId!==dr.id)return;const el=dr.el,was=dr.on;dr=null;if(!was)return;
-   const r0=el.getBoundingClientRect();el.style.transform='';el.classList.remove('tdrag');const r1=el.getBoundingClientRect();el.style.transition='none';el.style.transform='translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px)';el.getBoundingClientRect();el.style.transition='transform .2s ease-out';el.style.transform='';
+   const r0=el.getBoundingClientRect();el.style.transition='none';el.style.transform='';el.classList.remove('tdrag');const r1=el.getBoundingClientRect();el.style.transition='none';el.style.transform='translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px)';el.getBoundingClientRect();el.style.transition='transform .2s ease-out';el.style.transform='';
    document.body.classList.remove('dragging');S.tord=[...SP.children].map(b=>b.dataset.s);save();setTimeout(()=>{mv=false},0)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  SP.addEventListener('click',e=>{if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
@@ -1364,8 +1383,8 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!D.hidden){if(ed)setEd(false);else close()}});
  /* drag to reorder, the other cards slide to their new places */
  let dr=null;
- const flip=fn=>{const ws=[...G.children].filter(w=>w!==dr.el),b=new Map(ws.map(w=>[w,w.getBoundingClientRect()]));fn();for(const w of ws){const a=w.getBoundingClientRect(),o=b.get(w),dx=o.left-a.left,dy=o.top-a.top;if(!dx&&!dy)continue;w._t=performance.now()+260;w.style.transition='none';w.style.transform='translate('+dx+'px,'+dy+'px)';w.getBoundingClientRect();w.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';w.style.transform=''}};
- const place=(x,y)=>{const el=dr.el;el.style.transform='';const r=el.getBoundingClientRect();el.style.transform='translate('+(x-dr.gx-r.left)+'px,'+(y-dr.gy-r.top)+'px) scale(1.07)'};
+ const flip=fn=>SLIDE([...G.children].filter(w=>w!==dr.el),fn);
+ const place=(x,y)=>{const el=dr.el;el.style.transform='';const r=el.getBoundingClientRect();el.style.transform='translate('+Math.round(x-dr.gx-r.left)+'px,'+Math.round(y-dr.gy-r.top)+'px) scale(1.04)'};
  G.addEventListener('pointerdown',e=>{if(!ed||e.button>0||e.target.closest('.dsw'))return;const el=e.target.closest('.dw');if(!el)return;const r=el.getBoundingClientRect();dr={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,gx:e.clientX-r.left,gy:e.clientY-r.top,on:false}});
  addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;
    if(!dr.on){if(Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6)return;dr.on=true;moved=true;dr.el.classList.add('drag');try{G.setPointerCapture(e.pointerId)}catch(_){}}
@@ -1374,9 +1393,20 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
    if(t){const L=[...G.children],a=L.indexOf(dr.el),b=L.indexOf(t);flip(()=>G.insertBefore(dr.el,a<b?t.nextSibling:t))}
    place(e.clientX,e.clientY)},{passive:false});
  const end=e=>{if(!dr||e.pointerId!==dr.id)return;const el=dr.el,was=dr.on;dr=null;if(!was)return;
-   const r0=el.getBoundingClientRect();el.style.transform='';el.classList.remove('drag');const r1=el.getBoundingClientRect();el.style.transition='none';el.style.transform='translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px)';el.getBoundingClientRect();el.style.transition='transform .2s ease-out';el.style.transform='';
+   const r0=el.getBoundingClientRect();el.style.transition='none';el.style.transform='';el.classList.remove('drag');const r1=el.getBoundingClientRect();el.style.transition='none';el.style.transform='translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px)';el.getBoundingClientRect();el.style.transition='transform .2s ease-out';el.style.transform='';
    P.ord=[...G.children].map(w=>w.dataset.k);sv();setTimeout(()=>{moved=false},0)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end)}
+</script>
+<script>/* left / right arrow keys and the mouse wheel change the topic */
+{const D=document,busy=()=>D.body.classList.contains('dragging')||D.querySelector('[contenteditable=true],#dash:not([hidden]),.cm:not([hidden]),.tp:not([hidden])');
+ const step=d=>{const b=D.querySelector('.pane:not([hidden]) .tnav [data-d="'+d+'"]');if(b)b.click()};
+ addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||busy())return;
+   const t=e.target;if(t.matches&&t.matches('input,textarea,select')&&t.value)return;e.preventDefault();step(e.key==='ArrowRight'?1:-1)});
+ /* over a list long enough to scroll, the wheel keeps scrolling the list */
+ let acc=0,last=0,done=0;
+ addEventListener('wheel',e=>{if(e.ctrlKey||busy())return;const b=e.target.closest&&e.target.closest('.board');if(b&&b.scrollHeight>b.clientHeight+1)return;
+   const now=performance.now(),v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);if(now-last>200||acc*v<0)acc=0;last=now;
+   if(now-done<220)return;acc+=v;if(Math.abs(acc)<40)return;step(acc>0?1:-1);acc=0;done=now},{passive:true})}
 </script>
 </body>
 </html>
