@@ -364,6 +364,12 @@ html,body,*,.tasks .body>.board,.tasks .body>.board.scr{scrollbar-width:none!imp
 #dash .dc,#dash .dg .dc{background:radial-gradient(160px 120px at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--bg)!important}
 #dash.edit .dw.off .dc{background:var(--bg)!important}
 .tasks .board ul .it.tmon.tmon.tmon,.tasks .board ul .it:has(.tx[contenteditable=true]){background:#3d3d42!important}.tasks .it.drag{background:#3d3d42!important}
+form[id$=-f]{background:var(--bg)!important}
+.tasks .board,.tasks .board ul,.tasks .board .it{background-color:var(--bg)}
+#topm .sp,#appm .sep,.cm .tsep,.cm .sp,.cm .sep,.cm hr{display:none!important}
+.cm .it+.it,#topm button+button{border-top:0!important}
+#dash,#dash *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+#dash img,#dash svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1256,6 +1262,7 @@ show(v==='p'?'p':'s')}
 }
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>/* app menu: no text or image selection, no long-press menu */{const d=document.getElementById('dash');if(d)for(const t of ['contextmenu','selectstart','dragstart'])d.addEventListener(t,e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault()})}</script>
 <script>/* double-click on empty space toggles full screen */
 document.addEventListener('dblclick',e=>{
   if(e.target.closest('.it,input,textarea,button,select,a,form,.cm,.tp,.subs-pick,.tnav,.word,.logo,[contenteditable]'))return;
