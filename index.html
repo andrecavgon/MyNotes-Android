@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>document.documentElement.classList.add('th-hide')</script>
+<head>
 <script>try{localStorage.removeItem('guide.theme')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -376,6 +376,7 @@ html body #dash{padding-top:calc(env(safe-area-inset-top) + 40px)!important}
 html.native body .pane .wrap{padding-top:calc(var(--cut,0px) + 6px)!important}
 html.native body #dash{padding-top:calc(var(--cut,0px) + 22px)!important}
 #appm{display:none!important}html body .pane .logo{cursor:default!important}
+form[id$=-f] input.task,form[id$=-f] input.task::placeholder{font-family:Michroma,Unbounded,Inter,system-ui,sans-serif!important;font-size:13.5px!important;font-weight:400!important;letter-spacing:.04em!important}
 </style>
 </head>
 <body>
@@ -1432,6 +1433,9 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
    const now=performance.now(),v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);if(now-last>200||acc*v<0)acc=0;last=now;
    if(now-done<220)return;acc+=v;if(Math.abs(acc)<40)return;step(acc>0?1:-1);acc=0;done=now},{passive:true})}
 </script>
-<script>/* the app opens on the MyNotes app menu, with no app selected until one is chosen */window.NOSEL=true;if(window.DASHOPEN)DASHOPEN();else addEventListener('load',()=>window.DASHOPEN&&DASHOPEN());{const d=document.getElementById('dash');if(d)new MutationObserver(()=>{if(d.hidden)window.NOSEL=false}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
+<script>/* the app opens on the MyNotes app menu, with no app selected until one is chosen */window.NOSEL=true;if(window.DASHOPEN)DASHOPEN();else addEventListener('load',()=>window.DASHOPEN&&DASHOPEN());{const d=document.getElementById('dash');if(d)new MutationObserver(()=>{if(!d.hidden)return;window.NOSEL=false;
+  /* entering an app from the menu selects its main topic */
+  const pn=document.querySelector('.pane:not([hidden])');if(!pn)return;const P=pn.id.replace('pane','');let mk='';try{mk=localStorage.getItem('guide.main.'+P)||''}catch(_){}
+  const c=mk&&pn.querySelector('.subs-pick button[data-s="'+CSS.escape(mk)+'"]');if(c&&c.getAttribute('aria-checked')!=='true')c.click()}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
 </body>
 </html>
