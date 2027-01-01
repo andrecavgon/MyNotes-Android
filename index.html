@@ -389,13 +389,20 @@ html.light #dash .dtt{color:#0d0d0f!important}
 html.light #dash .dc{background:#fff!important;border:2px solid color-mix(in srgb,var(--c) 85%,#000)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 html.light #dash .dc svg,html.light #dash .dc .dn{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
 html.light #dash .dc .dk,html.light #dash .dc .dk i{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
+html.light #dash .dc .dn{color:#0d0d0f!important}
+html.light #dash .dc .dk,html.light #dash .dc .dk i{color:#6b6b70!important}
+html.light #dash .dc svg{--logo:#0d0d0f;color:#0d0d0f!important;font-weight:400!important}
+/* light mode app menu: stronger colours */
+html.light #dash .dc{background:color-mix(in srgb,var(--c) 11%,#fff)!important;border:2.5px solid var(--c)!important;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 28%,transparent)!important}
+html.light #dash .dc svg *{stroke-width:2.6px}
 html.light #dash .dc[aria-current=true]{background:color-mix(in srgb,var(--c) 14%,#fff)!important;border-width:3px!important}
 html.light #topm,html.light .cm{background:#fff!important;border:1.5px solid #b8b8be!important;color:#0d0d0f!important;box-shadow:0 8px 20px rgba(0,0,0,.18)!important}
 html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weight:600!important}
 html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
 html{--padtop:calc(env(safe-area-inset-top) + 18px)}html.native{--padtop:calc(var(--cut,0px) + 6px)}
 #bulb{position:fixed;left:var(--bx,calc(100% - 154px));top:calc(var(--padtop) + 17px);transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:96}
-#bulb svg{width:18px;height:18px}
+#bulb svg{width:16px;height:16px}
+html body #dash .dw .dc .dk,html body #dash .dw .dc .dk i{font-size:11px!important}
 html body #dash .dw .dc .dn{text-transform:none!important;font-size:11px!important}
 #dash .dtt span{display:inline-flex;align-items:center;column-gap:10px;font-size:13.5px;letter-spacing:.04em}
 #dash .dtt .mlogo{width:17px;height:17px;flex:0 0 17px;stroke:var(--logo,currentColor);fill:var(--logo,currentColor)}
@@ -407,17 +414,17 @@ html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><svg viewBox="6 6 52 52"><path class="bl" pathLength="1" d="M14 45 26 20 40 34 51 14"/><path class="bl b2" pathLength="1" d="M40 34l8 16"/><circle style="--d:.025s" cx="14" cy="45" r="4"/><circle style="--d:.1s" cx="26" cy="20" r="4"/><circle style="--d:.19s" cx="40" cy="34" r="6"/><circle style="--d:.275s" cx="51" cy="14" r="4"/><circle style="--d:.31s" cx="48" cy="50" r="4"/></svg><b>MyNotes</b></div>
-<style>#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg,#232323);pointer-events:none;animation:bootOut .225s ease 0.775s forwards}
-#boot svg{width:96px;height:96px;overflow:visible;animation:bootPulse .25s ease 0.5s both}
-#boot .bl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bootDraw .35s cubic-bezier(.6,0,.3,1) .025s forwards}
-#boot .b2{animation-delay:.25s;animation-duration:.175s}
-#boot circle{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:bootPop .175s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
-#boot b{font:400 22px Michroma,Unbounded,Inter,system-ui,sans-serif;letter-spacing:.06em;color:#fff;opacity:0;transform:translateY(6px);animation:bootTxt .225s ease .375s forwards}
+<div id="boot" aria-hidden="true"><svg viewBox="6 6 52 52"><path class="bl" pathLength="1" d="M14 45 26 20 40 34 51 14"/><path class="bl b2" pathLength="1" d="M40 34l8 16"/><circle style="--d:0.05s" cx="14" cy="45" r="4"/><circle style="--d:0.2s" cx="26" cy="20" r="4"/><circle style="--d:0.38s" cx="40" cy="34" r="6"/><circle style="--d:0.55s" cx="51" cy="14" r="4"/><circle style="--d:0.62s" cx="48" cy="50" r="4"/></svg><b>MyNotes</b></div>
+<style>#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg,#232323);pointer-events:none;animation:bootOut 0.45s ease 1.55s forwards}
+#boot svg{width:96px;height:96px;overflow:visible;animation:bootPulse 0.5s ease 1s both}
+#boot .bl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bootDraw 0.7s cubic-bezier(.6,0,.3,1) 0.05s forwards}
+#boot .b2{animation-delay:0.5s;animation-duration:0.35s}
+#boot circle{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:bootPop 0.35s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+#boot b{font:400 22px Michroma,Unbounded,Inter,system-ui,sans-serif;letter-spacing:.06em;color:#fff;opacity:0;transform:translateY(6px);animation:bootTxt 0.45s ease 0.75s forwards}
 @keyframes bootDraw{to{stroke-dashoffset:0}}@keyframes bootPop{to{transform:scale(1)}}@keyframes bootTxt{to{opacity:1;transform:none}}
 @keyframes bootPulse{50%{transform:scale(1.08)}}@keyframes bootOut{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#boot,#boot *{animation-duration:.005s!important;animation-delay:0s!important}#boot{animation:bootOut .15s ease .3s forwards!important}}</style>
-<script>setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},1100)</script>
+@media (prefers-reduced-motion:reduce){#boot,#boot *{animation-duration:0.01s!important;animation-delay:0s!important}#boot{animation:bootOut 0.3s ease 0.6s forwards!important}}</style>
+<script>setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},2200)</script>
 <main class="duo">
 <div class="pane" id="s-pane" style="--wc:#556b2f;--glow:rgba(85,107,47,.24)">
 <div class="wrap">
