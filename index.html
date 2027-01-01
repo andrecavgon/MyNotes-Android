@@ -397,8 +397,8 @@ html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weigh
 html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
 .pane header,#dash .dtt{position:relative}
 .bulb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
-.bulb svg{width:22px;height:22px;transition:color .2s,filter .2s}
-.bulb[aria-pressed=true] svg{color:#e0a100}.bulb[aria-pressed=true] svg .bg{fill:#ffd34d}
+.bulb svg{width:18px;height:18px}
+#dash>.bulb{position:absolute;transform:translateX(-50%);top:0}
 .bulb:active svg{transform:scale(.9)}
 html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
 html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;color:color-mix(in srgb,var(--c,#1f5fd6) 80%,#000)!important}
@@ -1467,6 +1467,9 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  const H=document.documentElement,sync=()=>{const l=H.classList.contains('light');document.querySelectorAll('.bulb').forEach(b=>{b.setAttribute('aria-pressed',String(l));b.title=b.ariaLabel=l?'Dark mode':'Light mode'})};
  const toggle=()=>{const l=H.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}sync()};
  const add=host=>{if(!host||host.querySelector(':scope>.bulb'))return;const b=document.createElement('button');b.type='button';b.className='bulb';b.innerHTML=BULB;b.addEventListener('click',e=>{e.stopPropagation();toggle()});host.appendChild(b)};
- document.querySelectorAll('.pane header').forEach(add);add(document.querySelector('#dash .dtt'));sync()}</script>
+ document.querySelectorAll('.pane header').forEach(add);add(document.getElementById('dash'));sync();
+ /* in the app menu the bulb sits where it is in an open app: top centre, at header height */
+ const D=document.getElementById('dash'),place=()=>{const db=D&&D.querySelector(':scope>.bulb');if(!db||D.hidden)return;const pb=document.querySelector('.pane:not([hidden]) header .bulb');if(!pb)return;const r=pb.getBoundingClientRect(),dr=D.getBoundingClientRect();if(!r.height)return;db.style.top=(r.top-dr.top+D.scrollTop)+'px';db.style.left=(r.left+r.width/2-dr.left)+'px'};
+ if(D){new MutationObserver(place).observe(D,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',place);D.addEventListener('animationend',place);setTimeout(place,0);setTimeout(place,400)}}</script>
 </body>
 </html>
