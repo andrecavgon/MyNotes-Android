@@ -370,11 +370,9 @@ form[id$=-f]{background:var(--bg)!important}
 .cm .it+.it,#topm button+button{border-top:0!important}
 #dash,#dash *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 #dash img,#dash svg{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-html body .pane .wrap{padding-top:calc(env(safe-area-inset-top) + 18px)!important}
-html body #dash{padding-top:calc(env(safe-area-inset-top) + 40px)!important}
+html body .pane .wrap{padding-top:var(--padtop)!important}
+html body #dash{padding-top:var(--padtop)!important}
 /* native app: header just below the camera (--cut is the camera cutout height, sent by the app) */
-html.native body .pane .wrap{padding-top:calc(var(--cut,0px) + 6px)!important}
-html.native body #dash{padding-top:calc(var(--cut,0px) + 22px)!important}
 #appm{display:none!important}html body .pane .logo{cursor:default!important}
 form[id$=-f] input.task,form[id$=-f] input.task::placeholder{font-family:Michroma,Unbounded,Inter,system-ui,sans-serif!important;font-size:13.5px!important;font-weight:400!important;letter-spacing:.04em!important}
 /* light mode for bright sunlight: tap the app logo (top left) to switch */
@@ -395,11 +393,13 @@ html.light #dash .dc[aria-current=true]{background:color-mix(in srgb,var(--c) 14
 html.light #topm,html.light .cm{background:#fff!important;border:1.5px solid #b8b8be!important;color:#0d0d0f!important;box-shadow:0 8px 20px rgba(0,0,0,.18)!important}
 html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weight:600!important}
 html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
-.pane header,#dash .dtt{position:relative}
-.bulb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
-.bulb svg{width:18px;height:18px}
-#dash>.bulb{position:absolute;transform:translateX(-50%);top:0}
-.bulb:active svg{transform:scale(.9)}
+html{--padtop:calc(env(safe-area-inset-top) + 18px)}html.native{--padtop:calc(var(--cut,0px) + 6px)}
+#bulb{position:fixed;left:50%;top:calc(var(--padtop) + 17px);transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:96}
+#bulb svg{width:18px;height:18px}
+body:has(.tp:not([hidden])) #bulb,body:has(.cm:not([hidden]):not(#appm)) #bulb{visibility:hidden}
+#dash .dtt{min-height:34px;align-items:center;margin-top:0}
+.pane header .logo{display:none!important}
+.pane header .word{font-size:15px!important;letter-spacing:1.2px!important;text-transform:none!important;margin-left:var(--wsh,0px)!important}
 html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
 html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;color:color-mix(in srgb,var(--c,#1f5fd6) 80%,#000)!important}
 </style>
@@ -1462,14 +1462,14 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
   /* entering an app from the menu selects its main topic */
   const pn=document.querySelector('.pane:not([hidden])');if(!pn)return;const P=pn.id.replace('pane','');let mk='';try{mk=localStorage.getItem('guide.main.'+P)||''}catch(_){}
   const c=mk&&pn.querySelector('.subs-pick button[data-s="'+CSS.escape(mk)+'"]');if(c&&c.getAttribute('aria-checked')!=='true')c.click()}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
-<script>/* bulb in the middle of the header and of the app menu: switches light / dark mode */
-{const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bg" d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>';
- const H=document.documentElement,sync=()=>{const l=H.classList.contains('light');document.querySelectorAll('.bulb').forEach(b=>{b.setAttribute('aria-pressed',String(l));b.title=b.ariaLabel=l?'Dark mode':'Light mode'})};
- const toggle=()=>{const l=H.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}sync()};
- const add=host=>{if(!host||host.querySelector(':scope>.bulb'))return;const b=document.createElement('button');b.type='button';b.className='bulb';b.innerHTML=BULB;b.addEventListener('click',e=>{e.stopPropagation();toggle()});host.appendChild(b)};
- document.querySelectorAll('.pane header').forEach(add);add(document.getElementById('dash'));sync();
- /* in the app menu the bulb sits where it is in an open app: top centre, at header height */
- const D=document.getElementById('dash'),place=()=>{const db=D&&D.querySelector(':scope>.bulb');if(!db||D.hidden)return;const pb=document.querySelector('.pane:not([hidden]) header .bulb');if(!pb)return;const r=pb.getBoundingClientRect(),dr=D.getBoundingClientRect();if(!r.height)return;db.style.top=(r.top-dr.top+D.scrollTop)+'px';db.style.left=(r.left+r.width/2-dr.left)+'px'};
- if(D){new MutationObserver(place).observe(D,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',place);D.addEventListener('animationend',place);setTimeout(place,0);setTimeout(place,400)}}</script>
+<script>/* one bulb, fixed at the top centre (header line), switches light / dark mode; it never moves between the app menu and the apps */
+{const H=document.documentElement,b=document.createElement('button');b.type='button';b.id='bulb';b.className='bulb';
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>';
+ const sync=()=>{const l=H.classList.contains('light');b.setAttribute('aria-pressed',String(l));b.title=l?'Dark mode':'Light mode';b.setAttribute('aria-label',b.title)};
+ b.addEventListener('click',e=>{e.stopPropagation();const l=H.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}sync()});
+ document.body.appendChild(b);sync();
+ /* app names start exactly where the MyNotes title starts */
+ const D=document.getElementById('dash'),al=()=>{const t=D&&D.querySelector('.dtt span'),w=document.querySelector('.pane:not([hidden]) header .word');if(!t||!w||D.hidden)return;H.style.setProperty('--wsh','0px');const d=t.getBoundingClientRect().left-w.getBoundingClientRect().left;H.style.setProperty('--wsh',d.toFixed(2)+'px')};
+ if(D){new MutationObserver(al).observe(D,{attributes:true,attributeFilter:['hidden']});D.addEventListener('animationend',al)}addEventListener('resize',al);setTimeout(al,0);setTimeout(al,600)}</script>
 </body>
 </html>
