@@ -3,8 +3,8 @@
 
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
-        <item name="colorPrimary">#1c1c1c</item>
-        <item name="colorPrimaryDark">#1c1c1c</item>
+        <item name="colorPrimary">#232323</item>
+        <item name="colorPrimaryDark">#232323</item>
         <item name="colorAccent">#3d7eff</item>
         <item name="android:windowBackground">@color/app_bg</item>
     </style>
