@@ -394,28 +394,30 @@ html.light #topm,html.light .cm{background:#fff!important;border:1.5px solid #b8
 html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weight:600!important}
 html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
 html{--padtop:calc(env(safe-area-inset-top) + 18px)}html.native{--padtop:calc(var(--cut,0px) + 6px)}
-#bulb{position:fixed;left:50%;top:calc(var(--padtop) + 17px);transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:96}
+#bulb{position:fixed;left:var(--bx,calc(100% - 154px));top:calc(var(--padtop) + 17px);transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:96}
 #bulb svg{width:18px;height:18px}
-body:has(.tp:not([hidden])) #bulb,body:has(.cm:not([hidden]):not(#appm)) #bulb{visibility:hidden}
+#dash .dtt span{display:inline-flex;align-items:center;column-gap:10px}
+#dash .dtt .mlogo{width:17px;height:17px;flex:0 0 17px;stroke:var(--logo,currentColor);fill:var(--logo,currentColor)}
+html.menu-open #bulb{visibility:hidden}
 #dash .dtt{min-height:34px;align-items:center;margin-top:0}
-.pane header .logo{display:none!important}
-.pane header .word{font-size:15px!important;letter-spacing:1.2px!important;text-transform:none!important;margin-left:var(--wsh,0px)!important}
+.pane header .logo{width:17px!important;height:17px!important;flex:0 0 17px!important;margin:0 0 0 var(--wsh,0px)!important}
+.pane header{column-gap:10px!important}
+.pane header .word{font-size:15px!important;letter-spacing:1.2px!important;text-transform:none!important;margin-left:0!important}
 html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
-html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;color:color-mix(in srgb,var(--c,#1f5fd6) 80%,#000)!important}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><svg viewBox="6 6 52 52"><path class="bl" pathLength="1" d="M14 45 26 20 40 34 51 14"/><path class="bl b2" pathLength="1" d="M40 34l8 16"/><circle style="--d:.05s" cx="14" cy="45" r="4"/><circle style="--d:.2s" cx="26" cy="20" r="4"/><circle style="--d:.38s" cx="40" cy="34" r="6"/><circle style="--d:.55s" cx="51" cy="14" r="4"/><circle style="--d:.62s" cx="48" cy="50" r="4"/></svg><b>MyNotes</b></div>
-<style>#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg,#1c1c1c);pointer-events:none;animation:bootOut .45s ease 1.55s forwards}
-#boot svg{width:96px;height:96px;overflow:visible;animation:bootPulse .5s ease 1s both}
-#boot .bl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bootDraw .7s cubic-bezier(.6,0,.3,1) .05s forwards}
-#boot .b2{animation-delay:.5s;animation-duration:.35s}
-#boot circle{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:bootPop .35s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
-#boot b{font:400 22px Michroma,Unbounded,Inter,system-ui,sans-serif;letter-spacing:.06em;color:#fff;opacity:0;transform:translateY(6px);animation:bootTxt .45s ease .75s forwards}
+<div id="boot" aria-hidden="true"><svg viewBox="6 6 52 52"><path class="bl" pathLength="1" d="M14 45 26 20 40 34 51 14"/><path class="bl b2" pathLength="1" d="M40 34l8 16"/><circle style="--d:.025s" cx="14" cy="45" r="4"/><circle style="--d:.1s" cx="26" cy="20" r="4"/><circle style="--d:.19s" cx="40" cy="34" r="6"/><circle style="--d:.275s" cx="51" cy="14" r="4"/><circle style="--d:.31s" cx="48" cy="50" r="4"/></svg><b>MyNotes</b></div>
+<style>#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg,#1c1c1c);pointer-events:none;animation:bootOut .225s ease 0.775s forwards}
+#boot svg{width:96px;height:96px;overflow:visible;animation:bootPulse .25s ease 0.5s both}
+#boot .bl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bootDraw .35s cubic-bezier(.6,0,.3,1) .025s forwards}
+#boot .b2{animation-delay:.25s;animation-duration:.175s}
+#boot circle{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:bootPop .175s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+#boot b{font:400 22px Michroma,Unbounded,Inter,system-ui,sans-serif;letter-spacing:.06em;color:#fff;opacity:0;transform:translateY(6px);animation:bootTxt .225s ease .375s forwards}
 @keyframes bootDraw{to{stroke-dashoffset:0}}@keyframes bootPop{to{transform:scale(1)}}@keyframes bootTxt{to{opacity:1;transform:none}}
 @keyframes bootPulse{50%{transform:scale(1.08)}}@keyframes bootOut{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#boot,#boot *{animation-duration:.01s!important;animation-delay:0s!important}#boot{animation:bootOut .3s ease .6s forwards!important}}</style>
-<script>setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},2200)</script>
+@media (prefers-reduced-motion:reduce){#boot,#boot *{animation-duration:.005s!important;animation-delay:0s!important}#boot{animation:bootOut .15s ease .3s forwards!important}}</style>
+<script>setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},1100)</script>
 <main class="duo">
 <div class="pane" id="s-pane" style="--wc:#556b2f;--glow:rgba(85,107,47,.24)">
 <div class="wrap">
@@ -1468,8 +1470,18 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  const sync=()=>{const l=H.classList.contains('light');b.setAttribute('aria-pressed',String(l));b.title=l?'Dark mode':'Light mode';b.setAttribute('aria-label',b.title)};
  b.addEventListener('click',e=>{e.stopPropagation();const l=H.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}sync()});
  document.body.appendChild(b);sync();
+ /* hide the bulb while any menu or pop-up is open (done in script so it works on every Android WebView) */
+ let q=0;const mchk=()=>{q=0;const open=[...document.querySelectorAll('.cm,.tp,dialog[open],[role=menu],[role=dialog]')].some(e=>e.id!=='appm'&&e.id!=='boot'&&e.id!=='dash'&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');H.classList.toggle('menu-open',open)};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(mchk)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style','open','aria-expanded']});mchk();
  /* app names start exactly where the MyNotes title starts */
- const D=document.getElementById('dash'),al=()=>{const t=D&&D.querySelector('.dtt span'),w=document.querySelector('.pane:not([hidden]) header .word');if(!t||!w||D.hidden)return;H.style.setProperty('--wsh','0px');const d=t.getBoundingClientRect().left-w.getBoundingClientRect().left;H.style.setProperty('--wsh',d.toFixed(2)+'px')};
+ const D=document.getElementById('dash'),ctr=e=>{const r=e.getBoundingClientRect();return r.width?r.left+r.width/2:null};
+ /* bulb sits in the icon row, one step left of the return-arrow, with the same gap as arrow-to-menu; the app menu's pencil sits where the menu icon is */
+ const row=()=>{const P=document.querySelector('.pane:not([hidden]) header');if(!P)return;const ea=P.querySelector('.ey .ea')||P.querySelector('.ey'),mn=P.querySelector('.mn svg')||P.querySelector('.mn');const a=ctr(ea),m=ctr(mn);if(a==null||m==null)return;
+  H.style.setProperty('--bx',(a-(m-a)).toFixed(2)+'px');const pen=D&&D.querySelector('.ded');if(pen&&!D.hidden){pen.style.transform='';const pc=ctr(pen.querySelector('svg')||pen);if(pc!=null)pen.style.transform='translateX('+(m-pc).toFixed(2)+'px)'}};
+ /* MyNotes logo before the title, like each app's icon before its name */
+ const ml=()=>{const t=D&&D.querySelector('.dtt span');if(!t||t.querySelector('.mlogo'))return;t.insertAdjacentHTML('afterbegin','<svg class="mlogo" viewBox="6 6 52 52" aria-hidden="true"><path d="M14 45 26 20 40 34 51 14M40 34l8 16" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="45" r="4.4"/><circle cx="26" cy="20" r="4.4"/><circle cx="40" cy="34" r="6.4"/><circle cx="51" cy="14" r="4.4"/><circle cx="48" cy="50" r="4.4"/></svg>')};
+ if(D)new MutationObserver(ml).observe(D,{childList:true,subtree:true});ml();
+ const al=()=>{ml();row();const t=D&&D.querySelector('.dtt span'),w=document.querySelector('.pane:not([hidden]) header .logo');if(!t||!w||D.hidden)return;H.style.setProperty('--wsh','0px');const d=t.getBoundingClientRect().left-w.getBoundingClientRect().left;H.style.setProperty('--wsh',d.toFixed(2)+'px')};
  if(D){new MutationObserver(al).observe(D,{attributes:true,attributeFilter:['hidden']});D.addEventListener('animationend',al)}addEventListener('resize',al);setTimeout(al,0);setTimeout(al,600)}</script>
 </body>
 </html>
