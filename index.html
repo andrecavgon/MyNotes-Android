@@ -382,15 +382,15 @@ html.light .pane .word,html.light .hb{color:var(--ink)!important}
 html.light .tasks .board,html.light .tasks .board ul,html.light .tasks .board .it,html.light form[id$=-f]{background:#fff!important}
 html.light .tasks .board{border-width:2px!important}
 html.light .tasks .it .tx,html.light form[id$=-f] input.task{color:#0d0d0f!important;font-weight:600!important}
-html.light .subs-pick button{color:#3a3a42!important;border:1.5px solid #c4c4c8!important;background:#fff!important;font-weight:600!important}
-html.light .subs-pick button[aria-checked=true]{color:#fff!important;background:color-mix(in srgb,var(--c,#1f5fd6) 88%,#000)!important;border-color:transparent!important}
+html.light .subs-pick button{color:#3a3a42!important;border:1px solid #c4c4c8!important;background:#fff!important;font-weight:600!important}
+html.light .subs-pick button[aria-checked=true]{color:#0d0d0f!important;background:#fff!important;border:1px solid var(--c,#1f5fd6)!important;font-weight:700!important}
 html.light #dash{background:var(--bg)!important}
 html.light #dash .dtt{color:#0d0d0f!important}
 html.light #dash .dc{background:#fff!important;border:2px solid color-mix(in srgb,var(--c) 85%,#000)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 html.light #dash .dc svg,html.light #dash .dc .dn{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
 html.light #dash .dc .dk,html.light #dash .dc .dk i{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
 html.light #dash .dc .dn{color:#0d0d0f!important}
-html.light #dash .dc .dk,html.light #dash .dc .dk i{color:#6b6b70!important}
+html.light #dash .dc .dk,html.light #dash .dc .dk i{color:var(--c)!important}
 html.light #dash .dc svg{--logo:#0d0d0f;color:#0d0d0f!important;font-weight:400!important}
 /* light mode app menu: stronger colours */
 html.light #dash .dc{background:#fff!important;border:2.5px solid var(--c)!important;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 28%,transparent)!important}
@@ -410,7 +410,7 @@ html body #dash .dw .dc .dn{text-transform:none!important;font-size:11px!importa
 .pane header .logo{width:17px!important;height:17px!important;flex:0 0 17px!important;margin:0 0 0 var(--wsh,0px)!important}
 .pane header{column-gap:10px!important}
 .pane header .word{font-size:13.5px!important;letter-spacing:.04em!important;text-transform:none!important;margin-left:0!important}
-html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
+html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;box-shadow:none!important;color:color-mix(in srgb,var(--c,#1f5fd6) 85%,#000)!important}
 </style>
 </head>
 <body>
@@ -1499,5 +1499,16 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  if(D)new MutationObserver(ml).observe(D,{childList:true,subtree:true});ml();
  const al=()=>{ml();row();const t=D&&D.querySelector('.dtt span'),w=document.querySelector('.pane:not([hidden]) header .logo');if(!t||!w||D.hidden)return;H.style.setProperty('--wsh','0px');const d=t.getBoundingClientRect().left-w.getBoundingClientRect().left;H.style.setProperty('--wsh',d.toFixed(2)+'px')};
  if(D){new MutationObserver(al).observe(D,{attributes:true,attributeFilter:['hidden']});D.addEventListener('animationend',al)}addEventListener('resize',al);setTimeout(al,0);setTimeout(al,600)}</script>
+<script>/* topic colours that would vanish on the background (white in light mode, black in dark mode) are swapped for a readable grey; the saved colour is not changed */
+{const H=document.documentElement;
+ const lum=c=>{const m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((c||'').trim());if(!m)return null;let h=m[1];if(h.length===3)h=h.replace(/./g,x=>x+x);const v=[0,2,4].map(i=>{const x=parseInt(h.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+ const fix=(e,k)=>{const cur=e.style.getPropertyValue(k).trim();if(!cur)return;const a='a'+k.replace(/-/g,''),o='o'+k.replace(/-/g,'');
+   if(e.dataset[a]!==cur)e.dataset[o]=cur;const orig=e.dataset[o],L=lum(orig);if(L==null)return;const light=H.classList.contains('light');
+   let v=orig;if(light&&L>.72)v='#55555c';else if(!light&&L<.045)v='#c8c8ce';
+   e.dataset[a]=v;if(v!==cur)e.style.setProperty(k,v);
+   if(k==='--sc'&&e.style.getPropertyValue('--st')){const st=lum(v)>.35?'#0b0b0d':'#ffffff';if(e.style.getPropertyValue('--st').trim()!==st)e.style.setProperty('--st',st)}};
+ let q=0;const run=()=>{q=0;document.querySelectorAll('.pane .subs-pick button[style*="--c"]').forEach(e=>fix(e,'--c'));document.querySelectorAll('.pane [style*="--sc"]').forEach(e=>fix(e,'--sc'))};
+ const mo=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)});document.querySelectorAll('.pane').forEach(p=>mo.observe(p,{subtree:true,childList:true,attributes:true,attributeFilter:['style']}));
+ new MutationObserver(run).observe(H,{attributes:true,attributeFilter:['class']});run()}</script>
 </body>
 </html>
