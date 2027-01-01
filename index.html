@@ -395,6 +395,13 @@ html.light #dash .dc[aria-current=true]{background:color-mix(in srgb,var(--c) 14
 html.light #topm,html.light .cm{background:#fff!important;border:1.5px solid #b8b8be!important;color:#0d0d0f!important;box-shadow:0 8px 20px rgba(0,0,0,.18)!important}
 html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weight:600!important}
 html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
+.pane header,#dash .dtt{position:relative}
+.bulb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.bulb svg{width:22px;height:22px;transition:color .2s,filter .2s}
+.bulb[aria-pressed=true] svg{color:#e0a100}.bulb[aria-pressed=true] svg .bg{fill:#ffd34d}
+.bulb:active svg{transform:scale(.9)}
+html.th-hide .subs-pick button[aria-checked=true]{padding-left:14px!important}
+html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;color:color-mix(in srgb,var(--c,#1f5fd6) 80%,#000)!important}
 </style>
 </head>
 <body>
@@ -1455,8 +1462,11 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
   /* entering an app from the menu selects its main topic */
   const pn=document.querySelector('.pane:not([hidden])');if(!pn)return;const P=pn.id.replace('pane','');let mk='';try{mk=localStorage.getItem('guide.main.'+P)||''}catch(_){}
   const c=mk&&pn.querySelector('.subs-pick button[data-s="'+CSS.escape(mk)+'"]');if(c&&c.getAttribute('aria-checked')!=='true')c.click()}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
-<script>/* tapping the app logo switches light / dark mode */
-document.addEventListener('click',e=>{const lg=e.target.closest&&e.target.closest('.pane .logo');if(!lg)return;const l=document.documentElement.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||m.content},true)</script>
+<script>/* bulb in the middle of the header and of the app menu: switches light / dark mode */
+{const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bg" d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3.5z"/></svg>';
+ const H=document.documentElement,sync=()=>{const l=H.classList.contains('light');document.querySelectorAll('.bulb').forEach(b=>{b.setAttribute('aria-pressed',String(l));b.title=b.ariaLabel=l?'Dark mode':'Light mode'})};
+ const toggle=()=>{const l=H.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}sync()};
+ const add=host=>{if(!host||host.querySelector(':scope>.bulb'))return;const b=document.createElement('button');b.type='button';b.className='bulb';b.innerHTML=BULB;b.addEventListener('click',e=>{e.stopPropagation();toggle()});host.appendChild(b)};
+ document.querySelectorAll('.pane header').forEach(add);add(document.querySelector('#dash .dtt'));sync()}</script>
 </body>
 </html>
