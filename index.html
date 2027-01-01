@@ -411,6 +411,11 @@ html body #dash .dw .dc .dn{text-transform:none!important;font-size:11px!importa
 .pane header{column-gap:10px!important}
 .pane header .word{font-size:13.5px!important;letter-spacing:.04em!important;text-transform:none!important;margin-left:0!important}
 html.light.th-hide .subs-pick button[aria-checked=true]{background:none!important;border-color:transparent!important;box-shadow:none!important;color:color-mix(in srgb,var(--c,#1f5fd6) 85%,#000)!important}
+.pane .sprow .subs-pick{flex:1 1 auto;min-width:0}
+.thb{flex:none;align-self:flex-start;width:38px;height:38px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.thb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pane .sprow .tnav{gap:22px!important;margin:0 22px 0 0!important}.pane .sprow{column-gap:0!important}.pane .sprow .thb{margin-right:-2px}
+.thb .off{display:none}html.th-hide .thb .on{display:none}html.th-hide .thb .off{display:block}
 </style>
 </head>
 <body>
@@ -1383,7 +1388,7 @@ document.addEventListener('dblclick',e=>{
  const fill=()=>{const hid=document.getElementById(P+'f').hidden,light=document.documentElement.classList.contains('light');
    const SW=on=>on?IC.eye:IC.eyex,
      thOn=!document.documentElement.classList.contains('th-hide'),dnOn=localStorage.getItem('guide.showDone')!=='0';
-   M.innerHTML='<button type="button" role="menuitemcheckbox" aria-checked="'+thOn+'" data-k="th">'+SW(thOn)+'<span class="yw">'+(thOn?'Hide':'Show')+' Topics</span></button>'+
+   M.innerHTML=
      '<button type="button" role="menuitem" data-k="nt">'+IC.plus+'New Topic</button>'+
      '<i class="sp" aria-hidden="true"></i><button type="button" role="menuitemcheckbox" aria-checked="'+dnOn+'" data-k="dn">'+SW(dnOn)+'<span class="yw">'+(dnOn?'Hide':'Show')+' Completed</span></button>'};
  const open=b=>{P=b.id.slice(0,2);B=b;fill();M.style.setProperty('--c',getComputedStyle(b.closest('.pane')).getPropertyValue('--wc'));M.hidden=false;b.setAttribute('aria-expanded','true');
@@ -1510,5 +1515,11 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
  let q=0;const run=()=>{q=0;document.querySelectorAll('.pane .subs-pick button[style*="--c"]').forEach(e=>fix(e,'--c'));document.querySelectorAll('.pane [style*="--sc"]').forEach(e=>fix(e,'--sc'))};
  const mo=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)});document.querySelectorAll('.pane').forEach(p=>mo.observe(p,{subtree:true,childList:true,attributes:true,attributeFilter:['style']}));
  new MutationObserver(run).observe(H,{attributes:true,attributeFilter:['class']});run()}</script>
+<script>/* eye button to the right of the topic arrows: always visible, shows / hides the topics */
+{const H=document.documentElement,EYE='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+ const sync=()=>{const hid=H.classList.contains('th-hide');document.querySelectorAll('.thb').forEach(b=>{b.setAttribute('aria-pressed',String(!hid));b.title=b.ariaLabel=hid?'Show Topics':'Hide Topics';b.setAttribute('aria-label',b.title)})};
+ document.querySelectorAll('.pane .sprow').forEach(r=>{if(r.querySelector('.thb'))return;const b=document.createElement('button');b.type='button';b.className='thb';b.innerHTML=EYE;
+   b.addEventListener('click',e=>{e.stopPropagation();const on=H.classList.toggle('th-hide');try{localStorage.setItem('guide.themesHidden',on?'1':'0')}catch(_){}b.blur()});r.appendChild(b)});
+ new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});sync()}</script>
 </body>
 </html>
