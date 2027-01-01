@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{localStorage.removeItem('guide.theme')}catch(e){}</script>
+<script>try{localStorage.removeItem('guide.theme')}catch(e){}try{if(localStorage.getItem('mynotes.light')==='1')document.documentElement.classList.add('light')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyNotes</title>
-<meta name="claude:search" content="MyNotes: 16 task-list apps (Study, Projects, Work, Personal, Goals, Buy, Travel, Holidays, Financial, Invest, Health, Family, Pets, Sports, Hobbies, Culture) with topics; tap the app name to open the app chooser, swipe to switch apps.">
+<meta name="claude:search" content="MyNotes: 16 task-list apps (Study, Projects, Work, Personal, Goals, Buy, Travel, Holidays, Financial, Invest, Health, Family, Pets, Exercise, Hobbies, Culture) with topics; tap the app name to open the app chooser, swipe to switch apps.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c1c1c">
@@ -377,6 +377,24 @@ html.native body .pane .wrap{padding-top:calc(var(--cut,0px) + 6px)!important}
 html.native body #dash{padding-top:calc(var(--cut,0px) + 22px)!important}
 #appm{display:none!important}html body .pane .logo{cursor:default!important}
 form[id$=-f] input.task,form[id$=-f] input.task::placeholder{font-family:Michroma,Unbounded,Inter,system-ui,sans-serif!important;font-size:13.5px!important;font-weight:400!important;letter-spacing:.04em!important}
+/* light mode for bright sunlight: tap the app logo (top left) to switch */
+html.light{--bg:#f7f7f5!important;--win:#ffffff;--bar:#ffffff;--line:#c4c4c8;--ink:#0d0d0f;--dim:#4a4a52;--logo:#0d0d0f;--field:#ffffff;--hov:#ececee}
+html.light body{background:var(--bg)!important;color:var(--ink)}
+html.light .pane .word,html.light .hb{color:var(--ink)!important}
+html.light .tasks .board,html.light .tasks .board ul,html.light .tasks .board .it,html.light form[id$=-f]{background:#fff!important}
+html.light .tasks .board{border-width:2px!important}
+html.light .tasks .it .tx,html.light form[id$=-f] input.task{color:#0d0d0f!important;font-weight:600!important}
+html.light .subs-pick button{color:#3a3a42!important;border:1.5px solid #c4c4c8!important;background:#fff!important;font-weight:600!important}
+html.light .subs-pick button[aria-checked=true]{color:#fff!important;background:color-mix(in srgb,var(--c,#1f5fd6) 88%,#000)!important;border-color:transparent!important}
+html.light #dash{background:var(--bg)!important}
+html.light #dash .dtt{color:#0d0d0f!important}
+html.light #dash .dc{background:#fff!important;border:2px solid color-mix(in srgb,var(--c) 85%,#000)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html.light #dash .dc svg,html.light #dash .dc .dn{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
+html.light #dash .dc .dk,html.light #dash .dc .dk i{color:color-mix(in srgb,var(--c) 70%,#000)!important;font-weight:700!important}
+html.light #dash .dc[aria-current=true]{background:color-mix(in srgb,var(--c) 14%,#fff)!important;border-width:3px!important}
+html.light #topm,html.light .cm{background:#fff!important;border:1.5px solid #b8b8be!important;color:#0d0d0f!important;box-shadow:0 8px 20px rgba(0,0,0,.18)!important}
+html.light #topm button,html.light .cm button{color:#0d0d0f!important;font-weight:600!important}
+html.light #boot{background:var(--bg)!important}html.light #boot .bl{stroke:#0d0d0f}html.light #boot circle{fill:#0d0d0f}html.light #boot b{color:#0d0d0f}
 </style>
 </head>
 <body>
@@ -826,7 +844,7 @@ form[id$=-f] input.task,form[id$=-f] input.task::placeholder{font-family:Michrom
 <div class="wrap">
 <header>
 <svg class="logo" viewBox="7.30 7.30 49.40 49.40" aria-hidden="true"><rect x="13" y="20" width="7" height="24" rx="2" fill="none" stroke="var(--logo)" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="20" width="7" height="24" rx="2" fill="none" stroke="var(--logo)" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="26" width="7" height="12" rx="2" fill="none" stroke="var(--logo)" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="26" width="7" height="12" rx="2" fill="none" stroke="var(--logo)" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 32h24" fill="none" stroke="var(--logo)" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="word">Sports</div>
+<div class="word">Exercise</div>
 <div class="hb"><button type="button" class="ey" id="o-ey" aria-pressed="false" title="Hide add bar" aria-label="Hide add bar"><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.9 3.8M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/></svg><span class="ea"><svg class="ent" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span></button><button type="button" class="lm" id="o-lm" title="Light mode" aria-label="Light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" class="nt" id="o-nt" title="New Topic" aria-label="New Topic" aria-haspopup="dialog">+</button><button type="button" class="mn" id="o-mn" title="Menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 
 </header>
@@ -1266,7 +1284,7 @@ app('o-','sports.v1','task');
 app('x-','hobbies.v1','task');
 app('c-','culture.v1','task');
 {const V='guide.view';let v='s';
-const ORD=['s','p','w','h','g','b','t','v','f','i','e','y','k','o','x','c'],NM={s:'Study',p:'Projects',w:'Work',h:'Personal',g:'Goals',b:'Buy',t:'Travel',v:'Holidays',f:'Financial',i:'Invest',e:'Health',y:'Family',k:'Pets',o:'Sports',x:'Hobbies',c:'Culture'};const show=k=>{for(const x of ORD)document.getElementById(x+'-pane').hidden=x!==k;APP.last=k+'-';try{localStorage.setItem(V,k)}catch(e){}};
+const ORD=['s','p','w','h','g','b','t','v','f','i','e','y','k','o','x','c'],NM={s:'Study',p:'Projects',w:'Work',h:'Personal',g:'Goals',b:'Buy',t:'Travel',v:'Holidays',f:'Financial',i:'Invest',e:'Health',y:'Family',k:'Pets',o:'Exercise',x:'Hobbies',c:'Culture'};const show=k=>{for(const x of ORD)document.getElementById(x+'-pane').hidden=x!==k;APP.last=k+'-';try{localStorage.setItem(V,k)}catch(e){}};
 const SW=(x,o)=>{const q=id=>document.getElementById(id),y=scrollY,sb=q(x+'-list')&&q(x+'-list').closest('.board'),sy=sb?sb.scrollTop:0;
   const hid=q(x+'-f').hidden,cat=(document.querySelector('#'+x+'-sp [aria-checked=true]')||{}).dataset;
   if(q(o+'-f').hidden!==hid)q(o+'-ey').click();
@@ -1383,7 +1401,7 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
 </script>
 <script>/* app chooser: tap the app name to open; edit mode reorders and hides apps */
 {const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
- const APPS=[['s','Study','study.v1'],['p','Projects','project.v1'],['w','Work','work.v1'],['h','Personal','personal.v1'],['g','Goals','goals.v1'],['b','Buy','buy.v1'],['t','Travel','travel.v1'],['v','Holidays','holidays.v1'],['f','Financial','financial.v1'],['i','Invest','investment.v1'],['e','Health','health.v1'],['y','Family','family.v1'],['k','Pets','pets.v1'],['o','Sports','sports.v1'],['x','Hobbies','hobbies.v1'],['c','Culture','culture.v1']];
+ const APPS=[['s','Study','study.v1'],['p','Projects','project.v1'],['w','Work','work.v1'],['h','Personal','personal.v1'],['g','Goals','goals.v1'],['b','Buy','buy.v1'],['t','Travel','travel.v1'],['v','Holidays','holidays.v1'],['f','Financial','financial.v1'],['i','Invest','investment.v1'],['e','Health','health.v1'],['y','Family','family.v1'],['k','Pets','pets.v1'],['o','Exercise','sports.v1'],['x','Hobbies','hobbies.v1'],['c','Culture','culture.v1']];
  const PK='mynotes.apps';
  const ld=()=>{let r={};try{r=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}const all=APPS.map(a=>a[0]);let ord=(r.ord||[]).filter(k=>all.includes(k));for(const k of all)if(!ord.includes(k))ord.push(k);return{ord,off:(r.off||[]).filter(k=>all.includes(k))}};
  let P=ld();const sv=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
@@ -1437,5 +1455,8 @@ document.querySelectorAll('.subs-pick').forEach(sp=>sp.addEventListener('click',
   /* entering an app from the menu selects its main topic */
   const pn=document.querySelector('.pane:not([hidden])');if(!pn)return;const P=pn.id.replace('pane','');let mk='';try{mk=localStorage.getItem('guide.main.'+P)||''}catch(_){}
   const c=mk&&pn.querySelector('.subs-pick button[data-s="'+CSS.escape(mk)+'"]');if(c&&c.getAttribute('aria-checked')!=='true')c.click()}).observe(d,{attributes:true,attributeFilter:['hidden']})}</script>
+<script>/* tapping the app logo switches light / dark mode */
+document.addEventListener('click',e=>{const lg=e.target.closest&&e.target.closest('.pane .logo');if(!lg)return;const l=document.documentElement.classList.toggle('light');try{localStorage.setItem('mynotes.light',l?'1':'0')}catch(_){}
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||m.content},true)</script>
 </body>
 </html>
