@@ -1353,13 +1353,15 @@ document.addEventListener('dblclick',e=>{
 </script>
 <script>/* swipe left / right with a finger to switch between the two apps; the screen follows the finger */
 {let sx=0,sy=0,t0=0,dx=0,lock=null,pane=null;const W=()=>innerWidth||360;
- const mv=pn=>pn?[...pn.querySelectorAll(':scope>.wrap>:not(header),:scope>.wrap>header>:not(.hb)')]:[];
+ const mv=pn=>pn?[...pn.querySelectorAll(':scope>.wrap>:not(header):not(main.win),:scope>.wrap>header>:not(.hb),:scope>.wrap>main.win>:not(.body),:scope>.wrap>main.win>.body>:not(.sprow),:scope>.wrap>main.win>.body>.sprow>.subs-pick')]:[];
+ /* the topic arrows and the eye stay still too; only the topics move */
  /* everything moves with the finger except the header icons (add bar, menu), which stay still like the bulb */
  const st=(pn,k,v)=>{for(const e of mv(pn))e.style[k]=v};
  /* while the screen moves, the app icon and name fade out before they reach the header icons, so they never overlap them */
- let fadeT=0,fadeR=0;const fadeOne=e=>{const bl=document.getElementById('bulb'),z=(bl?bl.getBoundingClientRect().left:innerWidth-170)-6,r=e.getBoundingClientRect(),end=z-r.left;
+ let fadeT=0,fadeR=0;const lim=e=>{if(e.classList.contains('subs-pick')){const ic=[...e.parentElement.querySelectorAll('.tnav,.thb')].filter(x=>x.getClientRects().length&&getComputedStyle(x).display!=='none').map(x=>x.getBoundingClientRect().left);return Math.min(...ic)-4}const bl=document.getElementById('bulb');return (bl?bl.getBoundingClientRect().left:innerWidth-170)-6};
+ const fadeOne=e=>{const z=lim(e),r=e.getBoundingClientRect(),end=z-r.left;
    const m=end>=r.width?'':'linear-gradient(to right,#000 '+Math.max(0,end-22)+'px,transparent '+Math.max(0,end)+'px)';e.style.maskImage=m;e.style.webkitMaskImage=m};
- const fades=()=>[...document.querySelectorAll('.pane header>.logo,.pane header>.word')];
+ const fades=()=>[...document.querySelectorAll('.pane header>.logo,.pane header>.word,.pane .sprow>.subs-pick')];
  const fadeLoop=()=>{fadeR=0;fades().forEach(fadeOne);if(Date.now()<fadeT)fadeR=requestAnimationFrame(fadeLoop);else fades().forEach(e=>{e.style.maskImage='';e.style.webkitMaskImage=''})};
  const fadeOn=ms=>{fadeT=Math.max(fadeT,Date.now()+ms);if(!fadeR)fadeR=requestAnimationFrame(fadeLoop)};
  const cur=()=>document.querySelector('.pane:not([hidden])');
